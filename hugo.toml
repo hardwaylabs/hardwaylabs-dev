@@ -1,0 +1,51 @@
+baseURL = 'https://hardwaylabs.dev/'
+languageCode = 'en-us'
+title = 'Hard Way Labs'
+
+# Enable proper rendering
+enableRobotsTXT = true
+enableGitInfo = false
+enableEmoji = true
+hasCJKLanguage = false
+
+[module]
+[[module.imports]]
+path = "github.com/imfing/hextra"
+
+[menu]
+[[menu.main]]
+  name = "Labs"
+  pageRef = "/docs"
+  weight = 1
+
+[[menu.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 2
+
+[[menu.main]]
+  name = "GitHub"
+  url = "https://github.com/hardwaylabs"
+  weight = 3
+
+[params]
+  description = "Learn by doing: Hands-on labs for mastering modern technologies the hard way"
+  
+  [params.theme]
+    default = "system"
+    displayToggle = true
+
+  [params.footer]
+    enable = true
+    displayPoweredBy = false
+
+  [params.editURL]
+    enable = true
+    base = "https://github.com/hardwaylabs/hardwaylabs-dev/edit/main/content"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false

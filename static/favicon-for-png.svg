@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <!-- Solid background for PNG conversion -->
+  <rect width="180" height="180" rx="36" fill="#0f172a"/>
+  
+  <!-- Terminal prompt > with thicker strokes -->
+  <path d="M 45 67 L 79 90 L 45 113" 
+        fill="none" 
+        stroke="#22d3ee" 
+        stroke-width="14" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- Cursor _ with better visibility -->
+  <rect x="90" y="101" width="40" height="14" rx="2" fill="#22d3ee"/>
+</svg>

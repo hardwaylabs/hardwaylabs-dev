@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Dark background -->
+  <rect width="32" height="32" rx="6" fill="#111827"/>
+  
+  <!-- Terminal prompt styled with paths for better control -->
+  <!-- > symbol -->
+  <path d="M 7 11 L 15 16 L 7 21" 
+        fill="none" 
+        stroke="#10b981" 
+        stroke-width="3" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- _ cursor -->
+  <rect x="17" y="19" width="8" height="3" rx="0.5" fill="#10b981"/>
+</svg>

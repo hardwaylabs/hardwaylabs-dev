@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <!-- Dark background -->
+  <rect width="180" height="180" rx="30" fill="#0f172a"/>
+  
+  <!-- Text-based prompt for better conversion -->
+  <text x="50%" y="50%" 
+        text-anchor="middle" 
+        dominant-baseline="middle"
+        font-family="'SF Mono', Monaco, Consolas, monospace" 
+        font-size="72" 
+        font-weight="bold" 
+        fill="#22d3ee">
+    &gt;_
+  </text>
+</svg>
