@@ -5,7 +5,8 @@ weight: 1
 
 # Learning Labs
 
-Explore our collection of hands-on learning labs. Each lab is designed to teach you a specific technology or concept by building real implementations from scratch.
+Explore our collection of hands-on learning labs. Each lab is designed to teach you a specific technology or concept by
+building real implementations from scratch.
 
 ## Available Labs
 
@@ -50,9 +51,9 @@ Each lab follows a consistent structure:
 ## Learning Tips
 
 1. **Run the code first** - Get a working example running before diving into theory
-2. **Break things** - Modify the code to see what happens
-3. **Read the logs** - Most labs include detailed logging to show what's happening
-4. **Ask questions** - If something isn't clear, open an issue on GitHub
+1. **Break things** - Modify the code to see what happens
+1. **Read the logs** - Most labs include detailed logging to show what's happening
+1. **Ask questions** - If something isn't clear, open an issue on GitHub
 
 ## Contributing
 

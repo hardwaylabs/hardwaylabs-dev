@@ -3,8 +3,6 @@ title: MCP Protocol Sampling
 weight: 30
 ---
 
-# Learn MCP Sampling
-
 Understanding Model Context Protocol (MCP) sampling through hands-on examples and debugging real library issues.
 
 ## Overview
@@ -143,10 +141,10 @@ func (s *Server) AnalyzeFile(path string) (*Analysis, error) {
         Method: "analyze_file",
         Params: map[string]interface{}{"path": path},
     }
-    
+
     // Wait for LLM response
     response := <-s.responseChannel
-    
+
     return parseAnalysis(response), nil
 }
 
@@ -157,7 +155,7 @@ func (c *Client) HandleSamplingRequest(req *Request) {
         Model:    anthropic.Claude35Sonnet,
         Messages: []anthropic.Message{{Content: req.Prompt}},
     })
-    
+
     // Return via HTTP POST
     c.SendResponse(req.ID, response.Content)
 }

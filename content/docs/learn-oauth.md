@@ -3,8 +3,6 @@ title: OAuth 2.1 Implementation
 weight: 20
 ---
 
-# OAuth 2.1 Learning Project
-
 Complete implementations of the OAuth 2.1 authorization code flow with PKCE in both Go and Python, designed for educational purposes.
 
 ## Overview
@@ -24,6 +22,7 @@ This project demonstrates OAuth 2.1 through three interconnected applications th
 ### Go Implementation
 
 The Go implementation provides:
+
 - Clean HTTP server implementation
 - Session management with cookies
 - Bcrypt password hashing
@@ -35,6 +34,7 @@ The Go implementation provides:
 ### Python Implementation
 
 The Python implementation features:
+
 - FastAPI with async/await patterns
 - Pydantic models for validation
 - Jinja2 templates
@@ -80,6 +80,7 @@ python scripts/start_all.py
 ## Demo Accounts
 
 Both implementations include these test accounts:
+
 - **alice** / password123
 - **bob** / secret456
 - **carol** / mypass789
@@ -90,7 +91,7 @@ Both implementations include these test accounts:
 
 The client generates a PKCE challenge and redirects to the authorization server:
 
-```
+```none
 GET /authorize?
   client_id=demo-client&
   redirect_uri=http://localhost:8080/callback&
@@ -109,7 +110,7 @@ User logs in at the authorization server. The server validates credentials again
 
 After successful authentication, the server redirects back with an authorization code:
 
-```
+```none
 GET /callback?
   code=abc123xyz&
   state=demo-state-123
@@ -119,7 +120,7 @@ GET /callback?
 
 The client exchanges the code + PKCE verifier for an access token:
 
-```
+```none
 POST /token
   grant_type=authorization_code&
   code=abc123xyz&
@@ -132,7 +133,7 @@ POST /token
 
 The client uses the Bearer token to access protected resources:
 
-```
+```none
 GET /protected
 Authorization: Bearer def456...
 ```
@@ -144,9 +145,9 @@ Authorization: Bearer def456...
 Prevents authorization code interception attacks:
 
 1. Client generates random 43-character verifier
-2. Client sends SHA256 hash as challenge
-3. Client proves possession of verifier during token exchange
-4. Server only issues token if PKCE verification succeeds
+1. Client sends SHA256 hash as challenge
+1. Client proves possession of verifier during token exchange
+1. Server only issues token if PKCE verification succeeds
 
 ### Additional Security
 
@@ -168,7 +169,7 @@ Key improvements in OAuth 2.1:
 
 ## Architecture
 
-```
+```none
 ┌─────────────────┐    ┌──────────────────────┐    ┌─────────────────┐
 │   Client App    │    │ Authorization Server │    │ Resource Server │
 │   Port 8080     │◄──►│     Port 8081        │    │    Port 8082    │
@@ -205,16 +206,19 @@ curl http://localhost:8081/.well-known/oauth-authorization-server
 ## Real-World Applications
 
 ### Web Applications
+
 - Browser-based flows with PKCE
 - Session management
 - Automatic token refresh
 
 ### CLI Applications
+
 - Device authorization grant (RFC 8628)
 - Local callback servers
 - Secure token storage
 
 ### Mobile Applications
+
 - Native app flows
 - Custom URL schemes
 - Biometric protection

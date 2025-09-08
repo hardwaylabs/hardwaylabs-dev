@@ -30,6 +30,12 @@ path = "github.com/imfing/hextra"
 
 [params]
   description = "Learn by doing: Hands-on labs for mastering modern technologies the hard way"
+  images = ["/images/og-image.png"]
+  
+  # OpenGraph / Twitter Card settings
+  ogImage = "/images/og-image.png"
+  twitterImage = "/images/og-image.png"
+  twitterCard = "summary_large_image"
   
   [params.theme]
     default = "system"

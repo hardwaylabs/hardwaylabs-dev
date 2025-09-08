@@ -3,13 +3,13 @@ title: Apache Iceberg with Python
 weight: 10
 ---
 
-# Learn Apache Iceberg with Python
-
-A comprehensive hands-on learning repository for Apache Iceberg, designed for data engineers and professionals working with modern data lake architectures.
+A comprehensive hands-on learning repository for Apache Iceberg, designed for data engineers and professionals working with
+modern data lake architectures.
 
 ## Overview
 
-Apache Iceberg is a **table format** for large analytical datasets. Think of it as a specification for organizing collections of files in object storage to behave like a proper database table with ACID transactions, schema evolution, and time travel capabilities.
+Apache Iceberg is a **table format** for large analytical datasets. Think of it as a specification for organizing collections
+of files in object storage to behave like a proper database table with ACID transactions, schema evolution, and time travel capabilities.
 
 ### Key Learning Objectives
 

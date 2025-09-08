@@ -3,8 +3,6 @@ title: SSE & Bidirectional Communication
 weight: 40
 ---
 
-# Learn SSE & Bidirectional Communication
-
 A hands-on learning repository for Server-Sent Events (SSE) and bidirectional real-time communication patterns.
 
 ## Overview
@@ -13,19 +11,22 @@ This lab teaches you how to build real-time communication systems using SSE comb
 
 ## What You'll Learn
 
-### 1. SSE Fundamentals
+### SSE Fundamentals
+
 - Protocol mechanics and headers
 - Connection lifecycle management
 - Event stream format
 - Browser compatibility
 
-### 2. Bidirectional Patterns
+### Bidirectional Patterns
+
 - Combining SSE with HTTP POST
 - Session correlation techniques
 - Request/response patterns
 - Real-time workflows
 
-### 3. Real-time Architecture
+### Real-time Architecture
+
 - When to use SSE vs WebSockets
 - Scaling considerations
 - Error handling strategies
@@ -68,6 +69,7 @@ data: {"type": "update", "value": 42}\n\n
 ```
 
 **Key characteristics**:
+
 - Text-based protocol over HTTP
 - Automatic reconnection
 - One-way: server to client only
@@ -77,15 +79,16 @@ data: {"type": "update", "value": 42}\n\n
 
 Combine SSE with HTTP POST for two-way communication:
 
-```
+```none
 1. Client → Server: Establish SSE connection
-2. Server → Client: Send REQUEST via SSE
-3. Client: Process the request
-4. Client → Server: Send RESPONSE via HTTP POST
-5. Server: Correlate response with request
+1. Server → Client: Send REQUEST via SSE
+1. Client: Process the request
+1. Client → Server: Send RESPONSE via HTTP POST
+1. Server: Correlate response with request
 ```
 
 This pattern is used by:
+
 - Model Context Protocol (MCP)
 - GitHub Codespaces
 - Various CI/CD systems
@@ -100,9 +103,9 @@ func sseHandler(w http.ResponseWriter, r *http.Request) {
     w.Header().Set("Content-Type", "text/event-stream")
     w.Header().Set("Cache-Control", "no-cache")
     w.Header().Set("Connection", "keep-alive")
-    
+
     flusher := w.(http.Flusher)
-    
+
     // Send events
     for i := 0; i < 10; i++ {
         fmt.Fprintf(w, "data: Message %d\n\n", i)
@@ -123,7 +126,7 @@ type Server struct {
 func (s *Server) SendRequest(clientID, method string, params interface{}) (*Response, error) {
     // Generate unique request ID
     requestID := uuid.New().String()
-    
+
     // Send request via SSE
     client := s.clients[clientID]
     client.Send(Request{
@@ -131,43 +134,51 @@ func (s *Server) SendRequest(clientID, method string, params interface{}) (*Resp
         Method: method,
         Params: params,
     })
-    
+
     // Wait for response via channel
     respChan := make(chan *Response)
     s.requests[requestID] = &PendingRequest{
         Response: respChan,
         Timeout:  time.Now().Add(30 * time.Second),
     }
-    
+
     return <-respChan, nil
 }
 ```
 
 ## Real-World Applications
 
-### 1. LLM Integration Systems
+### LLM Integration Systems
+
 Server requests LLM analysis, client handles API calls:
+
 - Server sends text for analysis
 - Client calls OpenAI/Anthropic
 - Returns results to server
 - Used by MCP protocol
 
-### 2. Remote Code Execution
+### Remote Code Execution
+
 IDE sends code to remote environment:
+
 - Push code changes via SSE
 - Execute and stream output
 - Handle interactive input
 - Return execution results
 
-### 3. Live Dashboards
+### Live Dashboards
+
 Real-time metrics and monitoring:
+
 - Stream metrics to browser
 - Accept control commands
 - Update visualizations
 - Handle user interactions
 
-### 4. Interactive Workflows
+### Interactive Workflows
+
 Multi-step processes with human input:
+
 - Push workflow steps to UI
 - Collect user decisions
 - Update progress in real-time
@@ -187,13 +198,13 @@ type ConnectionManager struct {
 func (cm *ConnectionManager) HandleClient(client *Client) {
     cm.clients.Store(client.ID, client)
     defer cm.clients.Delete(client.ID)
-    
+
     // Handle disconnection cleanup
     defer func() {
         // Cancel pending requests
         // Clean up resources
     }()
-    
+
     // Process client messages
     for {
         select {
@@ -219,14 +230,14 @@ type Session struct {
 func (s *Server) CorrelateResponse(sessionID, requestID string, response interface{}) error {
     session := s.sessions[sessionID]
     request := session.Requests[requestID]
-    
+
     if request == nil {
         return fmt.Errorf("unknown request: %s", requestID)
     }
-    
+
     request.ResponseChan <- response
     delete(session.Requests, requestID)
-    
+
     return nil
 }
 ```
@@ -234,6 +245,7 @@ func (s *Server) CorrelateResponse(sessionID, requestID string, response interfa
 ## Best Practices
 
 ### Server Implementation
+
 - Track and clean up client connections
 - Use unique IDs for request correlation
 - Implement timeouts for pending requests
@@ -241,6 +253,7 @@ func (s *Server) CorrelateResponse(sessionID, requestID string, response interfa
 - Queue messages for reconnecting clients
 
 ### Client Implementation
+
 - Implement automatic reconnection
 - Parse SSE messages correctly
 - Send errors for failed requests
@@ -248,6 +261,7 @@ func (s *Server) CorrelateResponse(sessionID, requestID string, response interfa
 - Handle connection failures gracefully
 
 ### Production Considerations
+
 - Use HTTPS for security
 - Implement authentication
 - Add rate limiting
@@ -295,6 +309,7 @@ curl -H "Accept: text/event-stream" http://localhost:8080/sse
 ### When to Use SSE + HTTP POST
 
 Choose this pattern when:
+
 - You need mostly server-to-client communication
 - Working through restrictive proxies
 - Want simple HTTP-based architecture
@@ -328,10 +343,11 @@ Choose this pattern when:
 ## Next Steps
 
 After completing this lab:
+
 1. Try the [MCP Sampling lab](learn-mcp-sampling) to see SSE in production use
-2. Build a real-time dashboard with SSE
-3. Implement a chat system using these patterns
-4. Explore WebSocket alternatives for comparison
+1. Build a real-time dashboard with SSE
+1. Implement a chat system using these patterns
+1. Explore WebSocket alternatives for comparison
 
 ## Support
 
